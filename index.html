@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PassportCard – ביטוח נסיעות בלי עמלות</title>
+<style>
+  :root { --primary:#e6002e; --dark:#10141a; --ok:#19a974; --text:#0a0c10; --muted:#5b6470; --bg:#ffffff; }
+  *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial}
+  header{padding:18px 14px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  header .logo{font-weight:800;color:var(--primary)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px}
+  .hero{display:grid;grid-template-columns:1fr;gap:16px;padding:22px 0}
+  .hero h1{margin:0;font-size:28px;line-height:1.2}
+  .hero p{margin:0;color:var(--muted)}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:6px 10px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;border:none;border-radius:12px;padding:12px 16px;font-weight:800;min-width:180px;cursor:pointer}
+  .cta.secondary{background:#142035}
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){ .hero{grid-template-columns:1.1fr .9fr;align-items:center} }
+  .card{border:1px solid #eee;border-radius:14px;padding:14px;background:#fff}
+  .proofs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:700px){.proofs{grid-template-columns:repeat(3,1fr)}}
+  .proof{border:1px solid #eee;border-radius:10px;padding:10px;background:#fafbfc;font-size:14px}
+  form{display:grid;gap:10px}
+  label{font-size:12px;color:var(--muted)}
+  input,select{width:100%;padding:12px;border:1px solid #dfe3e8;border-radius:10px;font-size:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .faq details{border:1px solid #eee;border-radius:10px;padding:10px;background:#fff}
+  .faq summary{font-weight:700;cursor:pointer}
+  .muted{color:var(--muted);font-size:13px}
+  .footer{padding:20px 0;color:#778}
+  .pill{display:inline-block;background:#f2f4f7;border-radius:999px;padding:6px 12px;font-size:12px}
+  .notice{background:#fff7f8;border:1px solid #ffd6dd;color:#7f0b22;padding:10px;border-radius:10px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo">Oz Perry Insurance • PassportCard</div>
+  <div class="pill">מענה 24/7 בוואטסאפ</div>
+</header>
+
+<main class="wrap grid">
+  <section class="hero card">
+    <div>
+      <span class="badge">💳 0% עמלות • 🏥 תשלום מיידי במקום החזר</span>
+      <h1>ביטוח נסיעות שמתחיל לשלם במקום — בלי עמלות המרה</h1>
+      <p>כיסוי רפואי + כרטיס נטען לזיכוי מיידי בחו״ל. אישור תוך דקות, שירות 24/7, בעברית.</p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="cta" id="heroCta">חשב/י מחיר עכשיו</button>
+        <button class="cta secondary" id="whatsappCta">דבר/י איתנו בוואטסאפ</button>
+      </div>
+      <div class="muted" style="margin-top:8px">כבר סייענו ל-<b id="soldCount">32,418</b> מטיילים לחסוך עמלות.</div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">בקשת הצעה מהירה</h2>
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <div><label>שם מלא</label><input name="fullName" required placeholder="ישראל ישראלי"></div>
+          <div><label>טלפון נייד</label><input name="phone" required inputmode="tel" placeholder="05x-xxxxxxx" pattern="^0[2-9]\d{7,8}$"></div>
+        </div>
+        <div class="row">
+          <div><label>דוא״ל</label><input name="email" required type="email" placeholder="you@email.com"></div>
+          <div><label>מדינת יעד</label><input name="destination" required placeholder="תאילנד / ארה״ב / יפן"></div>
+        </div>
+        <div class="row">
+          <div><label>תאריך יציאה</label><input name="startDate" required type="date"></div>
+          <div><label>תאריך חזרה</label><input name="endDate" required type="date"></div>
+        </div>
+        <div><label>הערה/צרכים מיוחדים (אופציונלי)</label><input name="note" placeholder="ספורט אקסטרים, מחלות רקע, ועוד"></div>
+        <div class="muted">בלחיצה על “קבל/י הצעה” את/ה מאשר/ת יצירת קשר ושמירת נתונים לצורך הטיפול בפנייה.</div>
+        <button class="cta" type="submit">קבל/י הצעה</button>
+      </form>
+      <div id="thankyou" class="notice" style="display:none;margin-top:10px">
+        תודה! קיבלנו את הפרטים. אפשר גם להמשיך לוואטסאפ להשלמת התאמה אישית:
+        <div style="margin-top:8px"><a id="waLink" class="cta" href="#" target="_blank" rel="noopener">פתח/י וואטסאפ</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-top:0">למה PassportCard?</h3>
+    <div class="proofs">
+      <div class="proof">💸 <b>בלי עמלות</b> — כרטיס נטען לתשלום מיידי במקום החזר.</div>
+      <div class="proof">⏱️ <b>אישור מהיר</b> — תוך דקות, אונליין.</div>
+      <div class="proof">🌍 <b>כיסוי עולמי</b> — מותאם ליעד ולספורט.</div>
+      <div class="proof">📱 <b>שירות 24/7</b> — בעברית בוואטסאפ.</div>
+      <div class="proof">🔐 <b>שקט נפשי</b> — פוליסה שקופה, בלי אותיות קטנות.</div>
+      <div class="proof">🏷️ <b>מחיר הוגן</b> — החל מ-$XX לשבוע.</div>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h3 style="margin-top:0">שאלות נפוצות</h3>
+    <div class="grid" style="grid-template-columns:1fr;gap:8px">
+      <details><summary>במה זה שונה מכיסוי רגיל?</summary><div>התשלום מתבצע מראש בכרטיס ייעודי במקום לשלם ואז לחכות להחזר.</div></details>
+      <details><summary>מה לגבי עמלות המרה?</summary><div>0% עמלות המרה ברכישות בכרטיס הייעודי בחו״ל.</div></details>
+      <details><summary>כמה זמן לוקח לקבל אישור?</summary><div>בד״כ דקות בודדות מרגע השלמת הפרטים.</div></details>
+      <details><summary>יש שירות בוואטסאפ?</summary><div>כן, 24/7 — לחצו על הכפתור הירוק אחרי שליחת הטופס.</div></details>
+      <details><summary>כיסוי לספורט אקסטרים?</summary><div>כן, במסלולים מותאמים. ציינו בטופס ונכוון להצעה מתאימה.</div></details>
+      <details><summary>איך עובד החיוב?</summary><div>תשלום ראשוני לפי מסלול; בכרטיס הייעודי התשלומים מכוסים מיידית בהתאם לפוליסה.</div></details>
+      <details><summary>מדיניות ביטול?</summary><div>כפוף לתנאי הפוליסה והחוק; יש חלון ביטול לפני היציאה.</div></details>
+      <details><summary>מה לגבי פרטיות?</summary><div>פרטיכם נשמרים לצורך טיפול בליד בלבד. אין העברה לצד ג׳ ללא הסכמה.</div></details>
+    </div>
+  </section>
+
+  <section class="footer">
+    <div class="muted">© 2025 Oz Perry Insurance Agency • שיווק ביטוח בהתאם להנחיות. אין באמור ייעוץ פיננסי אישי. תנאי הפוליסה המחייבים הם של המנפיקה.</div>
+  </section>
+<div style="position:fixed;left:10px;bottom:10px;z-index:9999;background:#222;color:#fff;padding:8px 12px;border-radius:10px;font-size:12px;opacity:.9">
+🔒 Demo Mode – קישורי וואטסאפ מנוטרלים. אין שליחה אמיתית.
+</div>
+</main>
+
+<script>
+  // --- Helpers & Analytics ---
+  function getUTM(){ const p=new URLSearchParams(location.search); return {
+    utm_source:p.get('utm_source')||'',utm_medium:p.get('utm_medium')||'',
+    utm_campaign:p.get('utm_campaign')||'',utm_term:p.get('utm_term')||'',
+    utm_content:p.get('utm_content')||''
+  }}
+  function logEvent(evt){ try{ console.log('[EVENT]',evt) }catch(e){} }
+
+  // TODO: חברו ל-CRM אמיתי (HubSpot/Sheet/Server)
+  async function sendToCRM(payload){
+    logEvent({type:'crm_send_attempt',payload});
+    // Example placeholder only:
+    await new Promise(r=>setTimeout(r,300));
+    logEvent({type:'crm_send_ok'});
+    return {ok:true};
+  }
+  // WhatsApp deep-link with your number
+  
+  // --- DEMO MODE: block real WhatsApp opens ---
+  const DEMO_MODE = true;
+  function safeOpen(url){
+    if (DEMO_MODE){
+      logEvent({type:'blocked_open', url});
+      alert('Demo Mode: פתיחה נחסמה (לא נשלח כלום).');
+      return;
+    }
+    safeOpen(url);
+  }
+
+  function sendWhatsapp(message){
+    const phone = '972546389290'; // digits only, no plus
+    const url = 'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+    safeOpen(url);
+  }
+  // TODO: Calendly/Google Calendar API
+  function scheduleCall(calData){
+    logEvent({type:'schedule_call',calData});
+    alert('תיאום שיחה: נציג יצור קשר להשלמה. (Placeholder)');
+  }
+
+  // --- UI Bindings ---
+  const heroCta = document.getElementById('heroCta');
+  const whatsappCta = document.getElementById('whatsappCta');
+  const form = document.getElementById('leadForm');
+  const ty = document.getElementById('thankyou');
+  const waLink = document.getElementById('waLink');
+
+  heroCta.addEventListener('click', ()=>{ 
+    logEvent({type:'hero_cta_click'}); 
+    document.querySelector('#leadForm input[name="fullName"]').focus(); 
+  });
+  whatsappCta.addEventListener('click', ()=>{
+    logEvent({type:'whatsapp_cta_click'});
+    sendWhatsapp('היי! רוצה הצעת PassportCard בלי עמלות. אפשר עזרה?');
+  });
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const fd = new FormData(form);
+    const lead = Object.fromEntries(fd.entries());
+    const utm = getUTM();
+    const payload = {
+      ...lead,
+      utm,
+      consent:true,
+      timestamp:new Date().toISOString(),
+      leadScore: scoreLead(lead)
+    }
+    logEvent({type:'form_submit',payload});
+    const ok = await sendToCRM(payload);
+    if(ok){
+      form.style.display='none';
+      ty.style.display='block';
+      const msg = `שלום, שמי ${lead.fullName}. יעד: ${lead.destination}. תאריכים: ${lead.startDate}–${lead.endDate}. טל': ${lead.phone}. אשמח להצעה.`;
+      waLink.href = 'https://wa.me/972546389290?text='+encodeURIComponent(msg);
+      waLink.addEventListener('click', ()=> logEvent({type:'thankyou_whatsapp_click'}));
+    } else {
+      alert('שגיאה בשליחה. נסו שוב או פנו אלינו בוואטסאפ.');
+    }
+  });
+
+  function scoreLead(l){
+    let s=0;
+    if((l.destination||'').length>0) s+=2;
+    if((l.startDate||'') && (l.endDate||'')) s+=2;
+    if((l.phone||'').length>=9) s+=3;
+    if((l.email||'').includes('@')) s+=1;
+    return s; // 0–8
+  }
+</script>
+</body>
+</html>
